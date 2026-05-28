@@ -20,8 +20,11 @@ var (
 	}
 
 	opts = workflow.ActivityOptions{
-		StartToCloseTimeout: 10 * time.Second,
-		RetryPolicy:         &retryPolicy,
+		// Max time for a SINGLE API call attempt (e.g., if the HTTP request hangs)
+		StartToCloseTimeout: 5 * time.Second,
+		// Max time for the ENTIRE process (Attempt 1 + Wait + Attempt 2 + Wait...)
+		ScheduleToCloseTimeout: 20 * time.Second,
+		RetryPolicy:            &retryPolicy,
 	}
 )
 
