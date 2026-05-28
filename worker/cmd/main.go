@@ -7,6 +7,7 @@ import (
 
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/worker"
+	"go.temporal.io/sdk/workflow"
 )
 
 func main() {
@@ -18,7 +19,17 @@ func main() {
 	defer c.Close()
 
 	// craete worker
-	w := worker.New(c, "WEATHER_TASK_QUEUE", worker.Options{})
+	w := worker.New(c, "WEATHER_TASK_QUEUE_v1", worker.Options{
+		UseBuildIDForVersioning: true,
+		DeploymentOptions: worker.DeploymentOptions{
+			UseVersioning: true,
+			Version: worker.WorkerDeploymentVersion{
+				DeploymentName: "deploy-v100",
+				BuildID:        "v1.0.0",
+			},
+			DefaultVersioningBehavior: workflow.VersioningBehaviorPinned,
+		},
+	})
 
 	// register workflow
 	w.RegisterWorkflow(weatherWorkflow.WeatherWorkflow)

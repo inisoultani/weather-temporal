@@ -7,6 +7,7 @@ import (
 	"log"
 	"time"
 
+	"go.temporal.io/api/enums/v1"
 	"go.temporal.io/sdk/client"
 )
 
@@ -23,8 +24,9 @@ func main() {
 
 	// define workflow option
 	options := client.StartWorkflowOptions{
-		ID:        uniqueId,
-		TaskQueue: "WEATHER_TASK_QUEUE",
+		ID:                    uniqueId,
+		TaskQueue:             "WEATHER_TASK_QUEUE",
+		WorkflowIDReusePolicy: enums.WORKFLOW_ID_REUSE_POLICY_REJECT_DUPLICATE,
 	}
 
 	// start the workflow
